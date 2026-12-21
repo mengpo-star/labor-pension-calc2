@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.1</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.2</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.1</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.2</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
           </div>
@@ -205,13 +205,22 @@
       <section class="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between overflow-hidden">
         <div class="p-5 sm:p-6">
           <!-- Card Header matching screenshot -->
-          <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+          <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
             <h2 class="text-xl sm:text-2xl font-medium text-slate-800 tracking-wide">勞工保險</h2>
             <div class="flex items-center gap-2 text-slate-500">
               <button type="button" onclick="window.print()" title="列印試算表" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition cursor-pointer">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
               </button>
             </div>
+          </div>
+
+          <!-- BLI e-Service Query Notice -->
+          <div class="mb-5 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900 flex items-center gap-2 flex-wrap">
+            <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>勞工保險以下的資料，均可以從「勞保局 e化服務系統」查詢：</span>
+            <a href="https://edesk.bli.gov.tw/me/#/na/login" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 hover:text-sky-900 underline decoration-sky-400 underline-offset-2 transition">
+              https://edesk.bli.gov.tw/me/#/na/login
+            </a>
           </div>
 
           <!-- Two Column Body matching screenshot -->
@@ -703,7 +712,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.1';
+    const APP_VERSION = 'v1.2';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 20); // 基準系統日期 2026-12-20
 
