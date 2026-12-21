@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.7</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.8</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.7</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.8</span>
               <span class="px-2 py-0.5 rounded-full bg-sky-100/90 border border-sky-200 text-sky-700 text-[11px] font-semibold">By Jeff_H</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
@@ -265,6 +265,7 @@
                   <input type="number" id="liInsDays" min="0" max="364" value="181" class="e-input w-20 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">天</span>
                 </div>
+                <p class="text-[11px] text-amber-700 mt-1.5 leading-snug">※ 中間若有換工作空窗期，可能與勞保局的投保年資會有落差，可直接手動修正。</p>
               </div>
 
               <div>
@@ -717,7 +718,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.7';
+    const APP_VERSION = 'v1.8';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 21); // 基準系統日期 2026-12-21
 
