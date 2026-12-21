@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.8</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.9</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.8</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.9</span>
               <span class="px-2 py-0.5 rounded-full bg-sky-100/90 border border-sky-200 text-sky-700 text-[11px] font-semibold">By Jeff_H</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
@@ -154,10 +154,19 @@
             </div>
           </div>
 
-          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
-            <input type="checkbox" id="autoIncludeFutureTop" checked class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
-            <span>自動將未來預計工作加保月數併入勞保與勞退試算</span>
-          </label>
+          <!-- 年資計算基準 雙按鈕切換 (預估退休年資 vs 僅用目前年資) -->
+          <div>
+            <div class="text-xs font-semibold text-slate-700 mb-1.5">年資試算基準切換</div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200" role="group" aria-label="年資試算基準切換">
+              <button type="button" id="btnModeProjectedTop" class="px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs">
+                預估退休年資<br><span class="text-[10px] font-normal opacity-90">含未來預計加保</span>
+              </button>
+              <button type="button" id="btnModeCurrentTop" class="px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70">
+                僅用目前年資<br><span class="text-[10px] font-normal opacity-90">不加計未來年資</span>
+              </button>
+            </div>
+            <input type="checkbox" id="autoIncludeFutureTop" checked class="sr-only" />
+          </div>
         </div>
 
         <!-- Right: Auto-calculated Timeline Summary -->
@@ -266,6 +275,13 @@
                   <span class="text-sm font-bold text-slate-800">天</span>
                 </div>
                 <p class="text-[11px] text-amber-700 mt-1.5 leading-snug">※ 中間若有換工作空窗期，可能與勞保局的投保年資會有落差，可直接手動修正。</p>
+                <!-- 連動提醒框：手動修改投保年資時顯示 -->
+                <div id="liInsSyncBanner" class="hidden mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-300 text-[11px] text-amber-900 flex items-center justify-between gap-2 flex-wrap">
+                  <span>您已修改「投保年資」，試算基礎使用的是下方「年金給付年資」。</span>
+                  <button type="button" id="btnSyncInsToAnnuity" class="px-2.5 py-1 rounded-md bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] transition cursor-pointer shrink-0">
+                    一鍵連動更新
+                  </button>
+                </div>
               </div>
 
               <div>
@@ -328,10 +344,19 @@
             </div>
           </div>
 
-          <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
-            <input type="checkbox" id="liContinueWork" checked class="rounded border-slate-300 text-teal-700 focus:ring-teal-600" />
-            <span>繼續工作至請領年齡（自動加計未來勞保年資）</span>
-          </label>
+          <!-- 明確切換按鈕：預估退休年資 vs 僅用目前年資 -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <span class="text-xs font-semibold text-slate-700">試算年資基準：</span>
+            <div class="inline-flex p-1 bg-slate-200/80 rounded-xl border border-slate-200 self-start sm:self-auto" role="group">
+              <button type="button" id="btnModeProjectedLi" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs">
+                預估退休年資
+              </button>
+              <button type="button" id="btnModeCurrentLi" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70">
+                僅用目前年資
+              </button>
+            </div>
+            <input type="checkbox" id="liContinueWork" checked class="sr-only" />
+          </div>
         </div>
       </section>
 
@@ -523,7 +548,7 @@
             </div>
             <div class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
               <div class="flex justify-between">
-                <span>退休時預估勞保年資</span>
+                <span id="liResultYearsLabel">試算採用勞保年資（預估退休）</span>
                 <span class="font-bold text-slate-800 tabular-nums" id="liResultYears">0 年</span>
               </div>
               <div class="flex justify-between">
@@ -718,7 +743,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.8';
+    const APP_VERSION = 'v1.9';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 21); // 基準系統日期 2026-12-21
 
@@ -806,6 +831,10 @@
       liClaimAgeTop: document.getElementById('liClaimAgeTop'),
       liClaimAgeTopLabel: document.getElementById('liClaimAgeTopLabel'),
       autoIncludeFutureTop: document.getElementById('autoIncludeFutureTop'),
+      btnModeProjectedTop: document.getElementById('btnModeProjectedTop'),
+      btnModeCurrentTop: document.getElementById('btnModeCurrentTop'),
+      btnModeProjectedLi: document.getElementById('btnModeProjectedLi'),
+      btnModeCurrentLi: document.getElementById('btnModeCurrentLi'),
       calcCurrentAge: document.getElementById('calcCurrentAge'),
       calcStatutoryAge: document.getElementById('calcStatutoryAge'),
       calcStatutoryNote: document.getElementById('calcStatutoryNote'),
@@ -820,6 +849,8 @@
 
       liInsYears: document.getElementById('liInsYears'),
       liInsDays: document.getElementById('liInsDays'),
+      liInsSyncBanner: document.getElementById('liInsSyncBanner'),
+      btnSyncInsToAnnuity: document.getElementById('btnSyncInsToAnnuity'),
       liAnnuityYears: document.getElementById('liAnnuityYears'),
       liAnnuityMonths: document.getElementById('liAnnuityMonths'),
       liLumpYears: document.getElementById('liLumpYears'),
@@ -858,6 +889,7 @@
       heroLpMonthly: document.getElementById('heroLpMonthly'),
       liBestBadge: document.getElementById('liBestBadge'),
       liResultMonthly: document.getElementById('liResultMonthly'),
+      liResultYearsLabel: document.getElementById('liResultYearsLabel'),
       liResultYears: document.getElementById('liResultYears'),
       liFormulaA: document.getElementById('liFormulaA'),
       liFormulaB: document.getElementById('liFormulaB'),
@@ -882,6 +914,46 @@
     let isSyncingDate = false; // 防止西元／民國雙向連動時發生無窮遞迴
     let crossChart = null;
     let pieChart = null;
+
+    function updateSeniorityModeUI(includeFuture) {
+      el.liContinueWork.checked = includeFuture;
+      el.autoIncludeFutureTop.checked = includeFuture;
+
+      const activeTop = 'px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs';
+      const inactiveTop = 'px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70';
+      el.btnModeProjectedTop.className = includeFuture ? activeTop : inactiveTop;
+      el.btnModeCurrentTop.className = !includeFuture ? activeTop : inactiveTop;
+
+      const activeLi = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs';
+      const inactiveLi = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70';
+      el.btnModeProjectedLi.className = includeFuture ? activeLi : inactiveLi;
+      el.btnModeCurrentLi.className = !includeFuture ? activeLi : inactiveLi;
+    }
+
+    function setSeniorityMode(includeFuture) {
+      updateSeniorityModeUI(includeFuture);
+      calculateAll();
+    }
+
+    function syncInsToAnnuity() {
+      const y = Math.max(0, Number(el.liInsYears.value) || 0);
+      const d = Math.max(0, Number(el.liInsDays.value) || 0);
+      const fullMonths = Math.floor(d / 30);
+      const remDays = d % 30;
+      let benefitYears = y;
+      let benefitMonths = fullMonths + (remDays > 0 ? 1 : 0);
+      if (benefitMonths >= 12) {
+        benefitYears += Math.floor(benefitMonths / 12);
+        benefitMonths = benefitMonths % 12;
+      }
+      el.liAnnuityYears.value = benefitYears;
+      el.liAnnuityMonths.value = benefitMonths;
+      el.liLumpYears.value = benefitYears;
+      el.liLumpMonths.value = benefitMonths;
+      el.liInsSyncBanner.classList.add('hidden');
+      showToast(`已連動更新年金與一次給付年資為 ${benefitYears} 年 ${benefitMonths} 月`);
+      calculateAll();
+    }
 
     function formatRocSlash(d) {
       const y = String(d.getFullYear() - 1911).padStart(3, '0');
@@ -961,6 +1033,7 @@
         el.liLumpYears.value = 0;
         el.liLumpMonths.value = 0;
       }
+      el.liInsSyncBanner.classList.add('hidden');
       calculateAll();
     }
 
@@ -1092,7 +1165,6 @@
 
       // Current exact age at BASE_DATE
       const ageDiff = diffYearsMonths(birthDt, BASE_DATE);
-      const currentAgeExact = ageDiff.years + ageDiff.months / 12;
       el.currentAge.value = ageDiff.years;
       el.calcCurrentAge.textContent = `${ageDiff.years} 歲 ${ageDiff.months} 個月`;
 
@@ -1118,9 +1190,9 @@
       el.calcLpEarliestDate.textContent = formatWestDate(lpEarliestDt);
       el.calcLpEarliestRoc.textContent = formatRocDate(lpEarliestDt);
 
-      // Sync continue work checkbox
+      // Sync continue work mode
       const liContinue = el.liContinueWork.checked;
-      el.autoIncludeFutureTop.checked = liContinue;
+      updateSeniorityModeUI(liContinue);
 
       // Update claim age label & coeff
       const diffFromStatutory = Math.max(-5, Math.min(5, claimAge - statutoryAge));
@@ -1144,6 +1216,7 @@
       const estY = Math.floor(totalLiMonthsInt / 12);
       const estM = totalLiMonthsInt % 12;
       el.calcEstRetireSeniority.textContent = `${estY} 年 ${estM} 個月`;
+      el.liResultYearsLabel.textContent = liContinue ? '試算採用勞保年資（預估退休）' : '試算採用勞保年資（僅用目前）';
       const liRes = calcLI(liAvgSalary, totalLiYears, claimAge, statutoryAge);
 
       el.liBestBadge.textContent = totalLiYears >= 15 ? `擇優：${liRes.bestType}` : '未滿 15 年';
@@ -1262,11 +1335,12 @@
           isLpActive = Boolean(d[k]);
           updateLpStatusUI();
         } else if (k === 'liContinueWork') {
-          el.liContinueWork.checked = Boolean(d[k]);
+          updateSeniorityModeUI(Boolean(d[k]));
         } else if (el[k]) {
           el[k].value = d[k];
         }
       });
+      el.liInsSyncBanner.classList.add('hidden');
       calculateAll();
     }
 
@@ -1281,21 +1355,29 @@
       initCharts();
       calculateAll();
 
-      // Sync top and bottom claim age sliders & future work checkbox
+      // Sync top and bottom claim age sliders & mode toggle buttons
       el.liClaimAgeTop.addEventListener('input', () => {
         el.liClaimAge.value = el.liClaimAgeTop.value;
         calculateAll();
       });
-      el.autoIncludeFutureTop.addEventListener('change', () => {
-        el.liContinueWork.checked = el.autoIncludeFutureTop.checked;
-        calculateAll();
+      el.btnModeProjectedTop.addEventListener('click', () => setSeniorityMode(true));
+      el.btnModeCurrentTop.addEventListener('click', () => setSeniorityMode(false));
+      el.btnModeProjectedLi.addEventListener('click', () => setSeniorityMode(true));
+      el.btnModeCurrentLi.addEventListener('click', () => setSeniorityMode(false));
+
+      // 手動修改「投保年資」時顯示連動提醒
+      [el.liInsYears, el.liInsDays].forEach(input => {
+        input.addEventListener('input', () => {
+          el.liInsSyncBanner.classList.remove('hidden');
+        });
       });
+      el.btnSyncInsToAnnuity.addEventListener('click', syncInsToAnnuity);
 
       // Bind live updates
       const liveInputs = [
-        el.liInsYears, el.liInsDays, el.liAnnuityYears, el.liAnnuityMonths,
+        el.liAnnuityYears, el.liAnnuityMonths,
         el.liLumpYears, el.liLumpMonths, el.liAvgSalary,
-        el.liClaimAge, el.liContinueWork, el.lpYears, el.lpMonths,
+        el.liClaimAge, el.lpYears, el.lpMonths,
         el.lpEmpPrincipal, el.lpEmpProfit, el.lpSelfPrincipal, el.lpSelfProfit,
         el.lpMonthlyWage, el.lpEmpRate, el.lpSelfRate, el.lpReturnRate
       ];
