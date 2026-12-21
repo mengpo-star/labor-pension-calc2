@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.2</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.4</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.2</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.4</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
           </div>
@@ -430,12 +430,14 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="lpMonthlyWage" class="block text-xs font-semibold text-slate-700 mb-1">目前勞退月提繳工資（元）</label>
-              <input type="number" id="lpMonthlyWage" min="0" max="150000" step="1000" value="150000" class="e-input w-full text-sm px-3 py-2 tabular-nums" />
+              <input type="number" id="lpMonthlyWage" min="0" max="150000" step="1000" value="" placeholder="請輸入月提繳工資（最高 150,000）" class="e-input w-full text-sm px-3 py-2 tabular-nums" />
+              <p class="text-[11px] text-slate-500 mt-1">請輸入「月提繳工資」級距金額，法定上限為 <strong class="text-slate-700">150,000</strong> 元</p>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label for="lpEmpRate" class="block text-xs font-semibold text-slate-700 mb-1">雇主提繳 (%)</label>
-                <input type="number" id="lpEmpRate" min="0" max="20" step="0.5" value="6" class="e-input w-full text-sm px-2.5 py-2 tabular-nums" />
+                <input type="number" id="lpEmpRate" min="6" max="20" step="0.5" value="6" class="e-input w-full text-sm px-2.5 py-2 tabular-nums" />
+                <p class="text-[10px] text-slate-500 mt-1">法定最低 6%</p>
               </div>
               <div>
                 <label for="lpSelfRate" class="block text-xs font-semibold text-slate-700 mb-1">個人自提 (%)</label>
@@ -448,6 +450,7 @@
                   <option value="5">5%</option>
                   <option value="6" selected>6%</option>
                 </select>
+                <p class="text-[10px] text-slate-500 mt-1">法定上限 6%</p>
               </div>
             </div>
           </div>
@@ -712,7 +715,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.2';
+    const APP_VERSION = 'v1.4';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 20); // 基準系統日期 2026-12-20
 
@@ -1121,7 +1124,15 @@
       el.lpCurrentTotalDisplay.textContent = fmt(lpCurrentTotal);
 
       // LP Future Accumulation
-      const lpWage = Number(el.lpMonthlyWage.value) || 0;
+      let lpWage = Number(el.lpMonthlyWage.value) || 0;
+      if (lpWage > 150000) {
+        lpWage = 150000;
+        el.lpMonthlyWage.value = 150000;
+        showToast('勞退月提繳工資法定上限為 150,000 元，已自動為您調整', 'error');
+      } else if (lpWage < 0) {
+        lpWage = 0;
+        el.lpMonthlyWage.value = 0;
+      }
       const empRate = (Number(el.lpEmpRate.value) || 0) / 100;
       const selfRate = (Number(el.lpSelfRate.value) || 0) / 100;
       const lpReturnRate = (Number(el.lpReturnRate.value) || 4) / 100;
@@ -1314,7 +1325,7 @@
           liLumpYears: 0, liLumpMonths: 0, liAvgSalary: 45800,
           liClaimAge: 65, liContinueWork: true, isLpActive: true, lpYears: 0, lpMonths: 0,
           lpEmpPrincipal: 0, lpEmpProfit: 0, lpSelfPrincipal: 0, lpSelfProfit: 0,
-          lpMonthlyWage: 0, lpEmpRate: 6, lpSelfRate: 0, lpReturnRate: 4
+          lpMonthlyWage: '', lpEmpRate: 6, lpSelfRate: 0, lpReturnRate: 4
         });
         showToast('已清空並重設預設數值');
       });
