@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.6</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.7</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.6</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.7</span>
               <span class="px-2 py-0.5 rounded-full bg-sky-100/90 border border-sky-200 text-sky-700 text-[11px] font-semibold">By Jeff_H</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
@@ -185,6 +185,7 @@
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-teal-700 mt-1 font-medium">
               <span>距離退休：<strong id="calcTimeLeft">13 年 5 個月</strong></span>
               <span>預計加保：<strong id="calcFutureMonths">161 個月</strong></span>
+              <span>預估退休年資：<strong id="calcEstRetireSeniority" class="text-teal-900 font-extrabold">38 年 0 個月</strong></span>
             </div>
           </div>
 
@@ -716,7 +717,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.6';
+    const APP_VERSION = 'v1.7';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 21); // 基準系統日期 2026-12-21
 
@@ -812,6 +813,7 @@
       calcRetireDate: document.getElementById('calcRetireDate'),
       calcTimeLeft: document.getElementById('calcTimeLeft'),
       calcFutureMonths: document.getElementById('calcFutureMonths'),
+      calcEstRetireSeniority: document.getElementById('calcEstRetireSeniority'),
       calcLpEarliestDate: document.getElementById('calcLpEarliestDate'),
       calcLpEarliestRoc: document.getElementById('calcLpEarliestRoc'),
 
@@ -1137,6 +1139,10 @@
       const baseLiYears = (Number(el.liAnnuityYears.value) || 0) + (Number(el.liAnnuityMonths.value) || 0) / 12;
       const extraYears = liContinue ? timeLeft.totalMonths / 12 : 0;
       const totalLiYears = baseLiYears + extraYears;
+      const totalLiMonthsInt = (Number(el.liAnnuityYears.value) || 0) * 12 + (Number(el.liAnnuityMonths.value) || 0) + (liContinue ? timeLeft.totalMonths : 0);
+      const estY = Math.floor(totalLiMonthsInt / 12);
+      const estM = totalLiMonthsInt % 12;
+      el.calcEstRetireSeniority.textContent = `${estY} 年 ${estM} 個月`;
       const liRes = calcLI(liAvgSalary, totalLiYears, claimAge, statutoryAge);
 
       el.liBestBadge.textContent = totalLiYears >= 15 ? `擇優：${liRes.bestType}` : '未滿 15 年';
