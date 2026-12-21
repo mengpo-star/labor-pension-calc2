@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v2.0</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.9</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v2.0</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.9</span>
               <span class="px-2 py-0.5 rounded-full bg-sky-100/90 border border-sky-200 text-sky-700 text-[11px] font-semibold">By Jeff_H</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
@@ -110,124 +110,330 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- =====================================
-         SECTION 2 & 3: 即時試算結果儀表板與圖表 (勞保專屬對齊截圖版)
+         SECTION 1: 個人基本資料與預計退休設定
     ====================================== -->
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- 左側主欄 (lg:col-span-8)：將「勞保老年年金明細」與「累積領取黃金交叉曲線」上下完全切齊，方便單獨截圖 -->
-      <div class="lg:col-span-8 space-y-6">
-        <!-- LI Breakdown -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-          <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base font-bold text-slate-900">勞保老年年金明細</h3>
-            <span id="liBestBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">擇優：B 式</span>
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-700 border border-teal-200 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </div>
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-100 pb-4">
-            <div class="text-3xl font-extrabold text-indigo-700 tabular-nums">
-              <span id="liResultMonthly">0</span> <span class="text-sm font-normal text-slate-500">元 / 月</span>
-            </div>
-            <p class="text-[11px] text-slate-500 bg-slate-50 rounded-lg px-3 py-1.5 border border-slate-200/70">
-              備註：年資未滿 15 年僅能請領一次金。目前系統預估老年一次金約 <strong id="liResultLumpSum" class="text-slate-800">0</strong> 元。
-            </p>
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs text-slate-600">
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <div id="liResultYearsLabel" class="text-[11px] text-slate-500 mb-1">試算勞保年資</div>
-              <div class="font-extrabold text-slate-800 tabular-nums text-sm" id="liResultYears">0 年</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <div class="text-[11px] text-slate-500 mb-1">A 式（0.775% + 3,000）</div>
-              <div class="font-bold text-slate-800 tabular-nums text-sm" id="liFormulaA">0 元</div>
-            </div>
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-              <div class="text-[11px] text-slate-500 mb-1">B 式（1.55%）</div>
-              <div class="font-bold text-slate-800 tabular-nums text-sm" id="liFormulaB">0 元</div>
-            </div>
-            <div class="bg-indigo-50/70 rounded-xl p-3 border border-indigo-100">
-              <div class="text-[11px] text-indigo-700 mb-1">減額／展延係數</div>
-              <div class="font-extrabold text-indigo-700 tabular-nums text-sm" id="liResultCoeff">100%</div>
-            </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">個人基本資料與預計退休設定</h2>
+            <p class="text-xs text-slate-500">基準系統日期：2026-12-21（民國 115 年 12 月 21 日）</p>
           </div>
         </div>
+        <span id="birthRocBadge" class="self-start sm:self-auto px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-bold">民國 64 年 6 月 15 日生</span>
+      </div>
 
-        <!-- Golden Cross Line Chart (與上方「勞保老年年金明細」完全切齊) -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+        <!-- Left Inputs -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <h3 class="text-base font-bold text-slate-900">勞保 60 歲 vs 65 歲 vs 70 歲 累積領取黃金交叉曲線</h3>
-              <p class="text-xs text-slate-500">動態模擬至 95 歲，比較提前減額與延後展延的累積總金額</p>
+              <label for="birthDate" class="block text-xs font-semibold text-slate-600 mb-1">西元出生年月日 (YYYY-MM-DD)</label>
+              <input type="date" id="birthDate" value="1975-06-15" class="e-input w-full text-sm py-2" />
             </div>
-            <span id="crossBadge" class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-              黃金交叉計算中...
-            </span>
-          </div>
-          <!-- 明確標示：各請領年齡之「月領金額」與「第一年累積金額」對照 -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs">
-            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
-              <div class="font-bold text-amber-900">60 歲起領（減額 -20%）</div>
-              <div class="mt-1 flex justify-between text-amber-800">
-                <span>預估月領</span>
-                <span class="font-bold tabular-nums" id="summary60Monthly">0 元/月</span>
-              </div>
-              <div class="flex justify-between text-amber-700 mt-0.5">
-                <span>第一年累積 (×12)</span>
-                <span class="font-bold tabular-nums" id="summary60FirstYear">0 元</span>
-              </div>
-            </div>
-            <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-3">
-              <div class="font-bold text-teal-900">65 歲起領（法定 100%）</div>
-              <div class="mt-1 flex justify-between text-teal-800">
-                <span>預估月領</span>
-                <span class="font-bold tabular-nums" id="summary65Monthly">0 元/月</span>
-              </div>
-              <div class="flex justify-between text-teal-700 mt-0.5">
-                <span>第一年累積 (×12)</span>
-                <span class="font-bold tabular-nums" id="summary65FirstYear">0 元</span>
-              </div>
-            </div>
-            <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3">
-              <div class="font-bold text-indigo-900">70 歲起領（展延 +20%）</div>
-              <div class="mt-1 flex justify-between text-indigo-800">
-                <span>預估月領</span>
-                <span class="font-bold tabular-nums" id="summary70Monthly">0 元/月</span>
-              </div>
-              <div class="flex justify-between text-indigo-700 mt-0.5">
-                <span>第一年累積 (×12)</span>
-                <span class="font-bold tabular-nums" id="summary70FirstYear">0 元</span>
-              </div>
+            <div>
+              <label for="birthDateRoc" class="block text-xs font-semibold text-slate-600 mb-1">民國出生年月日 (YYY/MM/DD)</label>
+              <input type="text" id="birthDateRoc" value="064/06/15" placeholder="例如 064/06/15" class="e-input w-full text-sm py-2" />
+              <p id="birthRocHint" class="text-[11px] text-slate-500 mt-1">支援格式：70/05/15、070/05/15、070-05-15</p>
             </div>
           </div>
-          <div class="relative w-full h-64 sm:h-72">
-            <canvas id="crossChart"></canvas>
+
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="liClaimAgeTop" class="text-xs font-semibold text-slate-600">預計請領／退休年齡</label>
+              <span id="liClaimAgeTopLabel" class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 text-xs font-bold">65 歲</span>
+            </div>
+            <input type="range" id="liClaimAgeTop" min="60" max="70" step="1" value="65" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+              <span>60歲</span><span>62歲</span><span>65歲</span><span>68歲</span><span>70歲</span>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <span class="block text-xs font-semibold text-slate-600">試算年資計算基準</span>
+            <input type="checkbox" id="autoIncludeFutureTop" checked class="hidden" />
+            <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100 rounded-xl border border-slate-200">
+              <button type="button" id="btnModeProjectedTop" class="px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs">
+                預估退休年資（含未來加保）
+              </button>
+              <button type="button" id="btnModeCurrentTop" class="px-2.5 py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70">
+                僅用目前年資（不加計未來）
+              </button>
+            </div>
+          </div>
+          <input type="hidden" id="currentAge" value="51" />
+        </div>
+
+        <!-- Right Summary Cards -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex flex-col justify-between">
+            <span class="text-xs text-slate-500 font-medium">目前實足年齡</span>
+            <div id="calcCurrentAge" class="text-lg font-extrabold text-slate-900 mt-1 tabular-nums">51 歲 6 個月</div>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex flex-col justify-between">
+            <span class="text-xs text-slate-500 font-medium">勞保法定請領年齡</span>
+            <div id="calcStatutoryAge" class="text-lg font-extrabold text-indigo-700 mt-1 tabular-nums">65 歲</div>
+            <span id="calcStatutoryNote" class="text-[11px] text-slate-500 mt-0.5">51 年次（含）以後皆為 65 歲</span>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-3.5 flex flex-col justify-between">
+            <span class="text-xs text-slate-500 font-medium">勞保減額／展延係數</span>
+            <div id="calcCoeffDisplay" class="text-lg font-extrabold text-teal-700 mt-1 tabular-nums">100%（正常）</div>
+            <span id="calcCoeffNote" class="text-[11px] text-slate-500 mt-0.5">符合法定請領年齡</span>
+          </div>
+          <div class="sm:col-span-2 rounded-xl border border-teal-200 bg-teal-50/50 p-3.5">
+            <span class="text-xs text-teal-800 font-medium">預計退休日期（出生年月日 + 預計請領年齡）</span>
+            <div id="calcRetireDate" class="text-base sm:text-lg font-extrabold text-teal-950 mt-1 tabular-nums">2040/06/15 (民國 129 年 6 月 15 日)</div>
+            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-teal-800 mt-1.5">
+              <span>距離退休：<strong id="calcTimeLeft">13 年 5 個月</strong></span>
+              <span>預計加保：<strong id="calcFutureMonths">161 個月</strong></span>
+              <span>預估退休年資：<strong id="calcEstRetireSeniority" class="text-teal-950">38 年 0 個月</strong></span>
+            </div>
+          </div>
+          <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-3.5 flex flex-col justify-between">
+            <span class="text-xs text-amber-800 font-medium">勞退新制最早可領（60歲）</span>
+            <div id="calcLpEarliestDate" class="text-base font-extrabold text-amber-900 mt-1 tabular-nums">2035/06/15</div>
+            <span id="calcLpEarliestRoc" class="text-[11px] text-amber-700 mt-0.5">民國 124 年 6 月 15 日</span>
           </div>
         </div>
       </div>
+    </section>
 
-      <!-- 右側欄 (lg:col-span-4)：雙層合計退休金、勞退明細與收入佔比圓餅圖 -->
-      <div class="lg:col-span-4 space-y-6">
+    <!-- =====================================
+         SECTION 1B: 勞工保險卡片（仿勞保局 e化服務系統）
+    ====================================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+        <h2 class="text-xl font-extrabold text-slate-900">勞工保險</h2>
+        <button type="button" onclick="window.print()" title="列印試算表" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+        </button>
+      </div>
+
+      <!-- BLI e-service Hint -->
+      <div class="mt-3 mb-5 flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-900">
+        <svg class="w-4 h-4 text-sky-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span>勞工保險以下的資料，均可以從「勞保局 e化服務系統」查詢：<a href="https://edesk.bli.gov.tw/me/#/na/login" target="_blank" rel="noopener noreferrer" class="font-bold text-sky-700 underline hover:text-sky-900">https://edesk.bli.gov.tw/me/#/na/login</a></span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Left Column: Dates -->
+        <div class="space-y-4 lg:pr-8 lg:border-r lg:border-slate-200">
+          <div>
+            <div class="text-xs text-slate-500 mb-1">首筆資料 <span class="text-slate-400">(公司名稱選填)</span></div>
+            <input type="text" value="範例公司 A" class="e-input w-full text-sm mb-1.5" />
+            <div class="flex items-center gap-2">
+              <input type="date" id="liFirstDateInput" value="2002-06-03" class="e-input text-sm" />
+              <span id="liFirstDateRoc" class="text-xs text-slate-500">(091/06/03 加保)</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 mb-1">年資計算起 <span class="text-slate-400">(公司名稱選填)</span></div>
+            <input type="text" value="範例公司 A" class="e-input w-full text-sm mb-1.5" />
+            <div class="flex items-center gap-2">
+              <input type="date" id="liStartDateInput" value="2002-06-03" class="e-input text-sm" />
+              <span id="liStartDateRoc" class="text-xs text-slate-500">(091/06/03 加保)</span>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-500 mb-1">年資計算迄 <span class="text-slate-400">(公司名稱選填)</span></div>
+            <input type="text" value="範例公司 B" class="e-input w-full text-sm mb-1.5" />
+            <div class="flex items-center gap-2">
+              <input type="date" id="liEndDateInput" value="2026-12-21" class="e-input text-sm" />
+              <span id="liEndDateRoc" class="text-xs text-slate-500">(115/12/21)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Seniority & Salary -->
+        <div class="space-y-4">
+          <div>
+            <div class="text-xs text-slate-500 mb-1">投保年資 <span class="text-slate-400">(依起迄日期自動計算)</span></div>
+            <div class="flex items-center gap-2">
+              <input type="number" id="liInsYears" min="0" value="24" class="e-input w-20 text-center text-sm" />
+              <span class="text-sm font-semibold text-slate-700">年</span>
+              <input type="number" id="liInsDays" min="0" value="199" class="e-input w-24 text-center text-sm" />
+              <span class="text-sm font-semibold text-slate-700">天</span>
+            </div>
+            <p class="text-[11px] text-amber-700 mt-1">※ 中間若有換工作空窗期，可能與勞保局的投保年資會有落差，可直接手動修正。</p>
+            <div id="liInsSyncBanner" class="hidden mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900">
+              <span>已手動修改投保年資，是否同步更新至年金與一次給付年資？</span>
+              <button type="button" id="btnSyncInsToAnnuity" class="shrink-0 px-2.5 py-1 rounded-md bg-amber-600 hover:bg-amber-700 text-white font-bold cursor-pointer transition">一鍵連動更新</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <div class="text-xs text-slate-500 mb-1">年金給付年資 <span class="text-slate-400">(連動試算)</span></div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" id="liAnnuityYears" min="0" value="24" class="e-input w-16 text-center text-sm" />
+                <span class="text-sm font-semibold text-slate-700">年</span>
+                <input type="number" id="liAnnuityMonths" min="0" max="11" value="7" class="e-input w-16 text-center text-sm" />
+                <span class="text-sm font-semibold text-slate-700">月</span>
+              </div>
+            </div>
+            <div>
+              <div class="text-xs text-slate-500 mb-1">老年一次給付年資 <span class="text-slate-400">(連動試算)</span></div>
+              <div class="flex items-center gap-1.5">
+                <input type="number" id="liLumpYears" min="0" value="24" class="e-input w-16 text-center text-sm" />
+                <span class="text-sm font-semibold text-slate-700">年</span>
+                <input type="number" id="liLumpMonths" min="0" max="11" value="7" class="e-input w-16 text-center text-sm" />
+                <span class="text-sm font-semibold text-slate-700">月</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-3 border-t border-slate-100 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="liAvgSalary" class="text-xs font-semibold text-slate-600">最高 60 個月平均投保薪資（元）</label>
+              <select id="liAvgSalary" class="e-input text-sm">
+                <option value="45800" selected>45,800 元（最高級距）</option>
+                <option value="43900">43,900 元</option>
+                <option value="42000">42,000 元</option>
+                <option value="40100">40,100 元</option>
+                <option value="38200">38,200 元</option>
+                <option value="36300">36,300 元</option>
+                <option value="34800">34,800 元</option>
+                <option value="33300">33,300 元</option>
+                <option value="31800">31,800 元</option>
+                <option value="30300">30,300 元</option>
+                <option value="28590">28,590 元</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label for="liClaimAge" class="text-xs font-semibold text-slate-600">請領年齡設定</label>
+                <span id="liClaimAgeLabel" class="text-xs font-bold text-indigo-700">65 歲（法定 100%）</span>
+              </div>
+              <input type="range" id="liClaimAge" min="60" max="70" step="1" value="65" class="w-full cursor-pointer" />
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <span class="text-xs font-semibold text-slate-600">年資計算基準：</span>
+              <input type="checkbox" id="liContinueWork" checked class="hidden" />
+              <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
+                <button type="button" id="btnModeProjectedLi" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-teal-700 text-white shadow-xs">預估退休年資（含未來預計加保）</button>
+                <button type="button" id="btnModeCurrentLi" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer text-slate-600 hover:bg-white/70">僅用目前年資（不加計未來年資）</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 1C: 勞工退休金新制卡片
+    ====================================== -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <h2 class="text-xl font-extrabold text-slate-900">勞工退休金新制</h2>
+          <button type="button" id="lpStatusToggle" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold tracking-wide transition cursor-pointer shadow-xs">
+            <span id="lpStatusText">提繳中</span>
+          </button>
+        </div>
+        <div class="text-xs font-semibold text-slate-600">
+          目前個人專戶總額：<span class="text-base font-extrabold text-emerald-700 tabular-nums">NT$ <span id="lpCurrentTotalDisplay">0</span></span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 mt-5">
+        <!-- Left: Accumulated Balance -->
+        <div class="space-y-4 lg:pr-8 lg:border-r lg:border-slate-200">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">已提繳年資</span>
+            <input type="number" id="lpYears" min="0" value="0" class="e-input w-16 text-center text-sm" />
+            <span class="text-sm font-semibold text-slate-700">年</span>
+            <input type="number" id="lpMonths" min="0" max="11" value="0" class="e-input w-16 text-center text-sm" />
+            <span class="text-sm font-semibold text-slate-700">月</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="lpEmpPrincipal" class="block text-xs text-slate-500 mb-1">雇主提繳本金累積（元）</label>
+              <input type="number" id="lpEmpPrincipal" min="0" value="0" class="e-input w-full text-sm tabular-nums" />
+            </div>
+            <div>
+              <label for="lpEmpProfit" class="block text-xs text-slate-500 mb-1">雇主提繳收益累積（元）</label>
+              <input type="number" id="lpEmpProfit" min="0" value="0" class="e-input w-full text-sm tabular-nums" />
+            </div>
+            <div>
+              <label for="lpSelfPrincipal" class="block text-xs text-slate-500 mb-1">個人提繳本金累積（元）</label>
+              <input type="number" id="lpSelfPrincipal" min="0" value="0" class="e-input w-full text-sm tabular-nums" />
+            </div>
+            <div>
+              <label for="lpSelfProfit" class="block text-xs text-slate-500 mb-1">個人提繳收益累積（元）</label>
+              <input type="number" id="lpSelfProfit" min="0" value="0" class="e-input w-full text-sm tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Future Contribution Assumptions -->
+        <div class="space-y-4">
+          <div>
+            <label for="lpMonthlyWage" class="block text-xs font-semibold text-slate-600 mb-1">目前勞退月提繳工資（元）</label>
+            <input type="number" id="lpMonthlyWage" min="0" max="150000" value="" placeholder="請輸入月提繳工資（最高 150,000）" class="e-input w-full text-sm tabular-nums" />
+            <p class="text-[11px] text-slate-500 mt-1">請輸入勞保局 e化服務系統查詢之「月提繳工資」級距，法定最高上限為 <strong>150,000 元</strong>。</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="lpEmpRate" class="block text-xs font-semibold text-slate-600 mb-1">雇主提繳 (%) <span class="text-slate-400 font-normal">最低 6%</span></label>
+              <input type="number" id="lpEmpRate" min="6" max="100" step="0.5" value="6" class="e-input w-full text-sm tabular-nums" />
+            </div>
+            <div>
+              <label for="lpSelfRate" class="block text-xs font-semibold text-slate-600 mb-1">個人自提 (%) <span class="text-slate-400 font-normal">上限 6%</span></label>
+              <input type="number" id="lpSelfRate" min="0" max="6" step="1" value="0" class="e-input w-full text-sm tabular-nums" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="lpReturnRate" class="text-xs font-semibold text-slate-600">預估年化投資報酬率</label>
+              <span id="lpReturnRateLabel" class="text-xs font-bold text-emerald-700">4.0%</span>
+            </div>
+            <input type="range" id="lpReturnRate" min="1" max="8" step="0.5" value="4" class="w-full cursor-pointer" />
+            <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+              <span>保守 1%</span><span>穩健 4%</span><span>積極 8%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 2 & 3: 即時試算結果儀表板與圖表 (還原 v1.9 三欄＋兩欄排版)
+    ====================================== -->
+    <section class="space-y-6">
+      <!-- Top Row: 3 Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Hero Total Monthly Cashflow -->
-        <div class="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 rounded-2xl shadow-md p-5 sm:p-6 text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 rounded-2xl shadow-md p-6 text-white flex flex-col justify-between relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-40 h-40 bg-emerald-400/10 rounded-full blur-2xl pointer-events-none"></div>
           <div>
             <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
-              <span class="text-xs font-medium text-teal-200">合計每月退休金（勞保＋勞退）</span>
+              <span class="text-xs font-medium text-teal-200">合計每月退休金（勞保＋勞退月領）</span>
               <span id="heroAgeBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white/10 text-teal-100">65 歲退休</span>
             </div>
-            <div class="flex items-baseline gap-1.5 mt-1">
-              <span class="text-base font-bold text-emerald-400">NT$</span>
-              <span id="heroTotalMonthly" class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums">0</span>
+            <div class="flex items-baseline gap-1.5 mt-2">
+              <span class="text-lg font-bold text-emerald-400">NT$</span>
+              <span id="heroTotalMonthly" class="text-4xl font-extrabold tracking-tight tabular-nums">0</span>
               <span class="text-xs text-slate-300">/ 月</span>
             </div>
           </div>
 
-          <div class="mt-4 pt-3 border-t border-white/15 space-y-2 text-xs">
-            <div class="flex items-center justify-between bg-white/5 rounded-xl px-3.5 py-2">
+          <div class="mt-6 pt-4 border-t border-white/15 space-y-2.5 text-xs">
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-4 py-2.5">
               <span class="flex items-center gap-2 text-indigo-200">
                 <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
                 勞保老年年金
               </span>
               <span class="font-bold tabular-nums" id="heroLiMonthly">0 元</span>
             </div>
-            <div class="flex items-center justify-between bg-white/5 rounded-xl px-3.5 py-2">
+            <div class="flex items-center justify-between bg-white/5 rounded-xl px-4 py-2.5">
               <span class="flex items-center gap-2 text-emerald-200">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
                 勞退新制月領
@@ -237,17 +443,51 @@
           </div>
         </div>
 
-        <!-- LP Breakdown -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <!-- LI Breakdown -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h3 class="text-sm font-bold text-slate-900">勞退新制推估明細</h3>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">一次領／月領</span>
+              <h3 class="text-base font-bold text-slate-900">勞保老年年金明細</h3>
+              <span id="liBestBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">擇優：B 式</span>
             </div>
-            <div class="text-2xl font-extrabold text-emerald-600 tabular-nums mb-3">
-              <span id="lpResultMonthly">0</span> <span class="text-xs font-normal text-slate-500">元 / 月</span>
+            <div class="text-3xl font-extrabold text-indigo-700 tabular-nums mb-4">
+              <span id="liResultMonthly">0</span> <span class="text-sm font-normal text-slate-500">元 / 月</span>
             </div>
-            <div class="space-y-1.5 text-xs text-slate-600 border-t border-slate-100 pt-3">
+            <div class="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
+              <div class="flex justify-between">
+                <span id="liResultYearsLabel">試算勞保年資</span>
+                <span class="font-bold text-slate-900 tabular-nums" id="liResultYears">0 年</span>
+              </div>
+              <div class="flex justify-between">
+                <span>A 式（0.775% + 3,000）</span>
+                <span class="font-semibold text-slate-800 tabular-nums" id="liFormulaA">0 元</span>
+              </div>
+              <div class="flex justify-between">
+                <span>B 式（1.55%）</span>
+                <span class="font-semibold text-slate-800 tabular-nums" id="liFormulaB">0 元</span>
+              </div>
+              <div class="flex justify-between">
+                <span>減額／展延係數</span>
+                <span class="font-bold text-indigo-700 tabular-nums" id="liResultCoeff">100%</span>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-[11px] text-slate-500 bg-slate-50 rounded-lg px-3 py-2 border border-slate-200/70">
+            備註：年資未滿 15 年僅能請領一次金。目前系統預估老年一次金約 <strong id="liResultLumpSum" class="text-slate-800">0</strong> 元。
+          </p>
+        </div>
+
+        <!-- LP Breakdown -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-base font-bold text-slate-900">勞退新制推估明細</h3>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">一次領／月領</span>
+            </div>
+            <div class="text-3xl font-extrabold text-emerald-600 tabular-nums mb-4">
+              <span id="lpResultMonthly">0</span> <span class="text-sm font-normal text-slate-500">元 / 月</span>
+            </div>
+            <div class="space-y-2 text-xs text-slate-600 border-t border-slate-100 pt-3">
               <div class="flex justify-between">
                 <span>退休時預估專戶總額（一次領）</span>
                 <span class="font-bold text-slate-900 tabular-nums" id="lpResultTotalFund">0 元</span>
@@ -262,28 +502,85 @@
               </div>
             </div>
           </div>
-          <p class="mt-3 text-[11px] text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-2.5 py-1.5">
+          <p class="mt-4 text-[11px] text-amber-800 bg-amber-50 border border-amber-100 rounded-lg px-3 py-2">
             2026 新制：月領首筆入帳後 <strong>30 天內</strong>，享有一次改領「一次退休金」之猶豫期。
           </p>
         </div>
+      </div>
+
+      <!-- Bottom Row: Charts (8 cols + 4 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Golden Cross Line Chart -->
+        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">勞保 60 歲 vs 65 歲 vs 70 歲 累積領取黃金交叉曲線</h3>
+                <p class="text-xs text-slate-500">動態模擬至 95 歲，比較提前減額與延後展延的累積總金額</p>
+              </div>
+              <span id="crossBadge" class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                黃金交叉計算中...
+              </span>
+            </div>
+            <!-- 明確標示：各請領年齡之「月領金額」與「第一年累積金額」對照 -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4 text-xs">
+              <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
+                <div class="font-bold text-amber-900">60 歲起領（減額 -20%）</div>
+                <div class="mt-1 flex justify-between text-amber-800">
+                  <span>預估月領</span>
+                  <span class="font-bold tabular-nums" id="summary60Monthly">0 元/月</span>
+                </div>
+                <div class="flex justify-between text-amber-700 mt-0.5">
+                  <span>第一年累積 (×12)</span>
+                  <span class="font-bold tabular-nums" id="summary60FirstYear">0 元</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-3">
+                <div class="font-bold text-teal-900">65 歲起領（法定 100%）</div>
+                <div class="mt-1 flex justify-between text-teal-800">
+                  <span>預估月領</span>
+                  <span class="font-bold tabular-nums" id="summary65Monthly">0 元/月</span>
+                </div>
+                <div class="flex justify-between text-teal-700 mt-0.5">
+                  <span>第一年累積 (×12)</span>
+                  <span class="font-bold tabular-nums" id="summary65FirstYear">0 元</span>
+                </div>
+              </div>
+              <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-3">
+                <div class="font-bold text-indigo-900">70 歲起領（展延 +20%）</div>
+                <div class="mt-1 flex justify-between text-indigo-800">
+                  <span>預估月領</span>
+                  <span class="font-bold tabular-nums" id="summary70Monthly">0 元/月</span>
+                </div>
+                <div class="flex justify-between text-indigo-700 mt-0.5">
+                  <span>第一年累積 (×12)</span>
+                  <span class="font-bold tabular-nums" id="summary70FirstYear">0 元</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="relative w-full h-64 sm:h-72">
+            <canvas id="crossChart"></canvas>
+          </div>
+        </div>
 
         <!-- Income Source Doughnut Chart -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 flex flex-col justify-between">
+        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 mb-0.5">退休後每月收入來源佔比</h3>
-            <p class="text-[11px] text-slate-500 mb-3">檢視「勞保年金」與「勞退月領」比例</p>
+            <h3 class="text-base font-bold text-slate-900 mb-1">退休後每月收入來源佔比</h3>
+            <p class="text-xs text-slate-500 mb-4">檢視「勞保年金」與「勞退月領」的現金流比例</p>
           </div>
-          <div class="relative h-40 flex items-center justify-center">
+          <div class="relative h-48 flex items-center justify-center my-2">
             <canvas id="pieChart"></canvas>
           </div>
-          <div class="mt-3 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between p-2 rounded-lg bg-indigo-50/70">
+          <div class="mt-4 space-y-2 text-xs">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-indigo-50/70">
               <span class="font-semibold text-indigo-900 flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-sm bg-indigo-600"></span> 勞保老年年金
               </span>
               <span class="font-bold text-indigo-700 tabular-nums" id="pieLiPct">0%</span>
             </div>
-            <div class="flex items-center justify-between p-2 rounded-lg bg-emerald-50/70">
+            <div class="flex items-center justify-between p-2.5 rounded-lg bg-emerald-50/70">
               <span class="font-semibold text-emerald-900 flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> 勞退新制月領
               </span>
@@ -353,7 +650,7 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v2.0';
+    const APP_VERSION = 'v1.9';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
     const BASE_DATE = new Date(2026, 11, 21); // 基準系統日期 2026-12-21
 
@@ -573,7 +870,6 @@
     }
 
     // 依「年資計算起」與「年資計算迄」日期自動計算投保年資、年金給付年資、老年一次給付年資
-    // 採勞保局標準：每月以 30 天計，且含未滿一月之畸零天數（如 2002/06/03 ~ 2026/12/21 = 24年181天，畸零天數自動進位為 24年7月）
     function calcSeniorityFromDates() {
       const fVal = el.liFirstDateInput.value;
       if (fVal) {
@@ -594,15 +890,13 @@
       el.liEndDateRoc.textContent = `(${formatRocSlash(endDt)})`;
 
       if (endDt >= startDt) {
-        // 計算起迄日期的足年、足月與剩餘畸零天數（以每月 30 天為基準）
         const startDay = Math.min(sd, 30);
         const endDay = Math.min(ed, 30);
 
         let y = ey - sy;
         let m = em - sm;
-        let d = endDay - startDay + 1; // 加保當日至退保/計算迄日，含頭含尾
+        let d = endDay - startDay + 1;
 
-        // 若天數超過一個月（30天）或小於 0，進行借位／進位
         if (d < 0) {
           d += 30;
           m -= 1;
@@ -618,12 +912,10 @@
           y += 1;
         }
 
-        // 投保年資：年 / 天（每月以 30 天計）
         const totalInsDays = m * 30 + d;
         el.liInsYears.value = y;
         el.liInsDays.value = totalInsDays;
 
-        // 年金給付年資 & 老年一次給付年資：依勞保規定，未滿 1 個月的畸零天數（有 1 天以上）以 1 個月計
         let benefitYears = y;
         let benefitMonths = m + (d > 0 ? 1 : 0);
         if (benefitMonths >= 12) {
@@ -760,51 +1052,42 @@
     }
 
     function calculateAll() {
-      // Parse Birth Date
       const birthParts = (el.birthDate.value || '1975-06-15').split('-').map(Number);
       const bYear = birthParts[0] || 1975;
       const bMonth = (birthParts[1] || 6) - 1;
       const bDay = birthParts[2] || 15;
       const birthDt = new Date(bYear, bMonth, bDay);
-      // Update ROC birth display (avoid overwriting while typing in ROC field)
       const rocBirthStr = formatRocDate(birthDt);
       el.birthRocBadge.textContent = `${rocBirthStr}生`;
       if (!isSyncingDate && document.activeElement !== el.birthDateRoc) {
         el.birthDateRoc.value = formatRocSlash(birthDt);
       }
 
-      // Current exact age at BASE_DATE
       const ageDiff = diffYearsMonths(birthDt, BASE_DATE);
       el.currentAge.value = ageDiff.years;
       el.calcCurrentAge.textContent = `${ageDiff.years} 歲 ${ageDiff.months} 個月`;
 
-      // Statutory age
       const statutoryAge = getStatutoryAge(bYear);
       el.calcStatutoryAge.textContent = `${statutoryAge} 歲`;
       el.calcStatutoryNote.textContent = statutoryAge === 65 ? '51 年次（含）以後皆為 65 歲' : `民國 ${bYear - 1911} 年次法定 ${statutoryAge} 歲`;
 
-      // Claim age synced
       const claimAge = Number(el.liClaimAge.value) || 65;
       el.liClaimAgeTop.value = claimAge;
       el.liClaimAgeTopLabel.textContent = `${claimAge} 歲`;
 
-      // Estimated Retire Date & Time Left
       const retireDt = new Date(bYear + claimAge, bMonth, bDay);
       const timeLeft = diffYearsMonths(BASE_DATE, retireDt);
       el.calcRetireDate.textContent = `${formatWestDate(retireDt)} (${formatRocDate(retireDt)})`;
       el.calcTimeLeft.textContent = timeLeft.totalMonths > 0 ? `${timeLeft.years} 年 ${timeLeft.months} 個月` : '已達預計退休年齡';
       el.calcFutureMonths.textContent = `${timeLeft.totalMonths} 個月`;
 
-      // Earliest LP Date (60 years old)
       const lpEarliestDt = new Date(bYear + 60, bMonth, bDay);
       el.calcLpEarliestDate.textContent = formatWestDate(lpEarliestDt);
       el.calcLpEarliestRoc.textContent = formatRocDate(lpEarliestDt);
 
-      // Sync continue work mode
       const liContinue = el.liContinueWork.checked;
       updateSeniorityModeUI(liContinue);
 
-      // Update claim age label & coeff
       const diffFromStatutory = Math.max(-5, Math.min(5, claimAge - statutoryAge));
       const coeffPct = Math.round((1 + diffFromStatutory * 0.04) * 100);
       const statusStr = diffFromStatutory === 0 ? '法定 100%' : diffFromStatutory < 0 ? `提前減額 ${coeffPct}%` : `延後展延 ${coeffPct}%`;
@@ -817,7 +1100,6 @@
           ? `提前 ${Math.abs(diffFromStatutory)} 年減領 ${Math.abs(diffFromStatutory) * 4}%`
           : `延後 ${diffFromStatutory} 年增給 ${diffFromStatutory * 4}%`;
 
-      // LI Years
       const liAvgSalary = Number(el.liAvgSalary.value) || 45800;
       const baseLiYears = (Number(el.liAnnuityYears.value) || 0) + (Number(el.liAnnuityMonths.value) || 0) / 12;
       const extraYears = liContinue ? timeLeft.totalMonths / 12 : 0;
@@ -837,7 +1119,6 @@
       el.liResultCoeff.textContent = `${coeffPct}%`;
       el.liResultLumpSum.textContent = fmt(liAvgSalary * totalLiYears);
 
-      // LP Current Account Total
       const empP = Number(el.lpEmpPrincipal.value) || 0;
       const empPr = Number(el.lpEmpProfit.value) || 0;
       const selfP = Number(el.lpSelfPrincipal.value) || 0;
@@ -845,7 +1126,6 @@
       const lpCurrentTotal = empP + empPr + selfP + selfPr;
       el.lpCurrentTotalDisplay.textContent = fmt(lpCurrentTotal);
 
-      // LP Future Accumulation
       let lpWage = Number(el.lpMonthlyWage.value) || 0;
       if (lpWage > 150000) {
         lpWage = 150000;
@@ -878,13 +1158,11 @@
       el.lpResultContrib.textContent = `${fmt(monthlyContrib)} 元`;
       el.lpResultLife.textContent = `${lifeYears.toFixed(1)} 年 / 1.1473%`;
 
-      // Total Summary
       const totalMonthly = liRes.monthly + lpMonthly;
       el.heroTotalMonthly.textContent = fmt(totalMonthly);
       el.heroLiMonthly.textContent = `${fmt(liRes.monthly)} 元`;
       el.heroLpMonthly.textContent = `${fmt(lpMonthly)} 元`;
 
-      // Pie Chart
       const liPct = totalMonthly > 0 ? Math.round((liRes.monthly / totalMonthly) * 100) : 0;
       const lpPct = totalMonthly > 0 ? 100 - liPct : 0;
       el.pieLiPct.textContent = `${liPct}% (${fmt(liRes.monthly)} 元)`;
@@ -894,7 +1172,6 @@
         pieChart.update();
       }
 
-      // Golden Cross Chart (60 vs 65 vs 70)
       const ages = [];
       const d60 = [], d65 = [], d70 = [];
       const getExactYearsAt = (targetAge) => {
@@ -910,7 +1187,6 @@
       const m65 = calcLI(liAvgSalary, y65, 65, statutoryAge).monthly;
       const m70 = calcLI(liAvgSalary, y70, 70, statutoryAge).monthly;
 
-      // 更新摘要卡片：明確顯示月領與第一年累積金額
       el.summary60Monthly.textContent = `${fmt(m60)} 元/月`;
       el.summary60FirstYear.textContent = `${fmt(m60 * 12)} 元`;
       el.summary65Monthly.textContent = `${fmt(m65)} 元/月`;
@@ -965,9 +1241,12 @@
       initCharts();
       calculateAll();
 
-      // Sync top and bottom claim age sliders & mode toggle buttons
       el.liClaimAgeTop.addEventListener('input', () => {
         el.liClaimAge.value = el.liClaimAgeTop.value;
+        calculateAll();
+      });
+      el.liClaimAge.addEventListener('input', () => {
+        el.liClaimAgeTop.value = el.liClaimAge.value;
         calculateAll();
       });
       el.btnModeProjectedTop.addEventListener('click', () => setSeniorityMode(true));
@@ -975,7 +1254,6 @@
       el.btnModeProjectedLi.addEventListener('click', () => setSeniorityMode(true));
       el.btnModeCurrentLi.addEventListener('click', () => setSeniorityMode(false));
 
-      // 手動修改「投保年資」時顯示連動提醒
       [el.liInsYears, el.liInsDays].forEach(input => {
         input.addEventListener('input', () => {
           el.liInsSyncBanner.classList.remove('hidden');
@@ -983,7 +1261,6 @@
       });
       el.btnSyncInsToAnnuity.addEventListener('click', syncInsToAnnuity);
 
-      // Bind live updates
       const liveInputs = [
         el.liAnnuityYears, el.liAnnuityMonths,
         el.liLumpYears, el.liLumpMonths, el.liAvgSalary,
@@ -996,14 +1273,12 @@
         input.addEventListener('change', calculateAll);
       });
 
-      // Bind LI seniority date inputs for automatic calculation
       [el.liFirstDateInput, el.liStartDateInput, el.liEndDateInput].forEach(input => {
         input.addEventListener('input', calcSeniorityFromDates);
         input.addEventListener('change', calcSeniorityFromDates);
       });
       calcSeniorityFromDates();
 
-      // Bidirectional Date Sync: 西元 -> 民國
       const syncWestToRoc = () => {
         if (isSyncingDate) return;
         const val = el.birthDate.value;
@@ -1021,7 +1296,6 @@
       };
       ['input', 'change', 'keyup'].forEach(evt => el.birthDate.addEventListener(evt, syncWestToRoc));
 
-      // Bidirectional Date Sync: 民國 -> 西元
       const syncRocToWest = () => {
         if (isSyncingDate) return;
         const iso = parseRocInput(el.birthDateRoc.value);
@@ -1040,14 +1314,12 @@
       };
       ['input', 'change', 'keyup'].forEach(evt => el.birthDateRoc.addEventListener(evt, syncRocToWest));
 
-      // Toggle LP status
       el.lpStatusToggle.addEventListener('click', () => {
         isLpActive = !isLpActive;
         updateLpStatusUI();
         calculateAll();
       });
 
-      // Reset sample
       document.getElementById('btnResetSample').addEventListener('click', () => {
         applyData({
           birthDate: '1975-06-15',
@@ -1060,7 +1332,6 @@
         showToast('已清空並重設預設數值');
       });
 
-      // FAQ Accordions
       document.querySelectorAll('.accordion-trigger').forEach(btn => {
         btn.addEventListener('click', () => {
           btn.closest('.accordion-item').classList.toggle('active');
