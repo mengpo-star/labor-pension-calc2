@@ -26,7 +26,7 @@
   <style>
     body {
       font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
-      background-color: #f3f5f9;
+      background-color: #eef4fa;
       color: #1e293b;
     }
     /* Inline editable look mirroring BLI e-service cards */
@@ -78,31 +78,31 @@
   </div>
 
   <!-- Top Header -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+  <header class="bg-gradient-to-r from-sky-50 via-blue-100 to-sky-50 border-b border-blue-200 sticky top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-teal-700 text-white flex items-center justify-center shadow-sm shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
           </div>
           <div>
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
-              <span class="px-2 py-0.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-[11px] font-bold">e化服務系統卡片版</span>
+              <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
             </div>
-            <p class="text-xs text-slate-500">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
+            <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
           </div>
         </div>
 
         <!-- Action Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="btnResetSample" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <button type="button" id="btnResetSample" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/90 hover:bg-white text-slate-700 border border-sky-200 text-xs sm:text-sm font-medium transition cursor-pointer shadow-xs">
             清空重設數值
           </button>
-          <button type="button" id="btnExportJson" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <button type="button" id="btnExportJson" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-900 border border-sky-300 text-xs sm:text-sm font-medium transition cursor-pointer shadow-xs">
             匯出 JSON
           </button>
-          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-sky-50 text-sky-900 border border-sky-300 text-xs sm:text-sm font-medium transition cursor-pointer shadow-xs">
             匯入 JSON
             <input type="file" id="fileImportJson" accept=".json" class="hidden" />
           </label>
