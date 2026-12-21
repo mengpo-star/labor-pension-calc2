@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.4</title>
+  <title>勞保＆勞退退休金試算（勞保局 e化服務系統卡片式輸入版） v1.5</title>
   <!-- Google Fonts: Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -89,7 +89,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">2026 勞保＆勞退退休金試算</h1>
               <span class="px-2 py-0.5 rounded-full bg-white/80 border border-sky-300 text-sky-800 text-[11px] font-bold">e化服務系統卡片版</span>
-              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.4</span>
+              <span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-sky-700 text-white text-[11px] font-bold tracking-wide shadow-xs" title="目前版本流水號">v1.5</span>
             </div>
             <p class="text-xs text-slate-600">仿勞保局 e化服務系統卡片式輸入｜即時雙層退休金試算</p>
           </div>
@@ -109,7 +109,7 @@
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
 
     <!-- =====================================
-         SECTION 0: 個人基本資料與預計退休設定 (新增)
+         SECTION 0: 個人基本資料與預計退休設定
     ====================================== -->
     <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
@@ -119,7 +119,7 @@
           </div>
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-800 tracking-wide">個人基本資料與預計退休設定</h2>
-            <p class="text-xs text-slate-500">基準系統日期：2026-12-20（民國 115 年 12 月 20 日）</p>
+            <p class="text-xs text-slate-500">基準系統日期：2026-12-21（民國 115 年 12 月 21 日）</p>
           </div>
         </div>
         <span id="birthRocBadge" class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
@@ -247,8 +247,8 @@
                 <div class="text-xs text-slate-500 mb-1">年資計算迄 <span class="text-[10px] text-slate-400">(公司名稱選填)</span></div>
                 <input type="text" id="liEndCompany" value="2330 台灣積體電路製造股份有限公司 (台積電)" placeholder="選填：公司名稱或投保單位代號" class="w-full text-sm font-bold text-slate-900 bg-transparent hover:bg-slate-50 focus:bg-white border border-transparent focus:border-teal-600 rounded px-1 -mx-1 py-0.5 focus:outline-none" />
                 <div class="flex items-center gap-2 mt-1">
-                  <input type="date" id="liEndDateInput" value="2026-12-20" class="e-input text-xs px-2 py-1 cursor-pointer" />
-                  <span id="liEndDateRoc" class="text-[11px] font-medium text-slate-500">(115/12/20)</span>
+                  <input type="date" id="liEndDateInput" value="2026-12-21" class="e-input text-xs px-2 py-1 cursor-pointer" />
+                  <span id="liEndDateRoc" class="text-[11px] font-medium text-slate-500">(115/12/21)</span>
                 </div>
               </div>
             </div>
@@ -260,7 +260,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <input type="number" id="liInsYears" min="0" max="60" value="24" class="e-input w-16 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">年</span>
-                  <input type="number" id="liInsDays" min="0" max="364" value="180" class="e-input w-20 text-center text-sm tabular-nums" />
+                  <input type="number" id="liInsDays" min="0" max="364" value="181" class="e-input w-20 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">天</span>
                 </div>
               </div>
@@ -270,7 +270,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <input type="number" id="liAnnuityYears" min="0" max="60" value="24" class="e-input w-16 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">年</span>
-                  <input type="number" id="liAnnuityMonths" min="0" max="11" value="6" class="e-input w-16 text-center text-sm tabular-nums" />
+                  <input type="number" id="liAnnuityMonths" min="0" max="11" value="7" class="e-input w-16 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">月</span>
                 </div>
               </div>
@@ -280,7 +280,7 @@
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <input type="number" id="liLumpYears" min="0" max="60" value="24" class="e-input w-16 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">年</span>
-                  <input type="number" id="liLumpMonths" min="0" max="11" value="6" class="e-input w-16 text-center text-sm tabular-nums" />
+                  <input type="number" id="liLumpMonths" min="0" max="11" value="7" class="e-input w-16 text-center text-sm tabular-nums" />
                   <span class="text-sm font-bold text-slate-800">月</span>
                 </div>
               </div>
@@ -715,9 +715,9 @@
 
   <!-- Application Script -->
   <script>
-    const APP_VERSION = 'v1.4';
+    const APP_VERSION = 'v1.5';
     const LP_STATUTORY_RATE = 0.011473; // 勞保局公告利率 1.1473%
-    const BASE_DATE = new Date(2026, 11, 20); // 基準系統日期 2026-12-20
+    const BASE_DATE = new Date(2026, 11, 21); // 基準系統日期 2026-12-21
 
     function fmt(n) {
       return Math.round(n).toLocaleString('zh-TW');
@@ -886,7 +886,8 @@
       return `${y}/${m}/${day}`;
     }
 
-    // 依「年資計算起」與「年資計算迄」日期自動計算投保年資與年金給付年資
+    // 依「年資計算起」與「年資計算迄」日期自動計算投保年資、年金給付年資、老年一次給付年資
+    // 採勞保局標準：每月以 30 天計，且含未滿一月之畸零天數（如 2002/06/03 ~ 2026/12/21 = 24年181天，畸零天數自動進位為 24年7月）
     function calcSeniorityFromDates() {
       const fVal = el.liFirstDateInput.value;
       if (fVal) {
@@ -907,17 +908,47 @@
       el.liEndDateRoc.textContent = `(${formatRocSlash(endDt)})`;
 
       if (endDt >= startDt) {
-        // 依勞保局實務計算法：足月以每月固定 30 天計算（避免閏年與大小月造成 208 天誤差）
-        const diffYM = diffYearsMonths(startDt, endDt);
-        const insYears = diffYM.years;
-        const insDays = diffYM.months * 30;
-        el.liInsYears.value = insYears;
-        el.liInsDays.value = insDays;
+        // 計算起迄日期的足年、足月與剩餘畸零天數（以每月 30 天為基準）
+        const startDay = Math.min(sd, 30);
+        const endDay = Math.min(ed, 30);
 
-        el.liAnnuityYears.value = diffYM.years;
-        el.liAnnuityMonths.value = diffYM.months;
-        el.liLumpYears.value = diffYM.years;
-        el.liLumpMonths.value = diffYM.months;
+        let y = ey - sy;
+        let m = em - sm;
+        let d = endDay - startDay + 1; // 加保當日至退保/計算迄日，含頭含尾
+
+        // 若天數超過一個月（30天）或小於 0，進行借位／進位
+        if (d < 0) {
+          d += 30;
+          m -= 1;
+        } else if (d >= 30) {
+          d -= 30;
+          m += 1;
+        }
+        if (m < 0) {
+          m += 12;
+          y -= 1;
+        } else if (m >= 12) {
+          m -= 12;
+          y += 1;
+        }
+
+        // 投保年資：年 / 天（每月以 30 天計）
+        const totalInsDays = m * 30 + d;
+        el.liInsYears.value = y;
+        el.liInsDays.value = totalInsDays;
+
+        // 年金給付年資 & 老年一次給付年資：依勞保規定，未滿 1 個月的畸零天數（有 1 天以上）以 1 個月計
+        let benefitYears = y;
+        let benefitMonths = m + (d > 0 ? 1 : 0);
+        if (benefitMonths >= 12) {
+          benefitYears += 1;
+          benefitMonths -= 12;
+        }
+
+        el.liAnnuityYears.value = benefitYears;
+        el.liAnnuityMonths.value = benefitMonths;
+        el.liLumpYears.value = benefitYears;
+        el.liLumpMonths.value = benefitMonths;
       } else {
         el.liInsYears.value = 0;
         el.liInsDays.value = 0;
@@ -1173,7 +1204,6 @@
       }
 
       // Golden Cross Chart (60 vs 65 vs 70)
-      // 統一使用 diffYearsMonths 精準比對「日」，確保與上方勞保明細 100% 完全一致
       const ages = [];
       const d60 = [], d65 = [], d70 = [];
       const getExactYearsAt = (targetAge) => {
